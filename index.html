@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kids Anime To-Do List</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Fredoka', sans-serif;
+height:100vh;
+overflow:hidden;
+background:linear-gradient(to top,#ffb347,#ffcc70,#87ceeb);
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+/* SUNSET */
+.sun{
+position:absolute;
+bottom:60px;
+left:50%;
+transform:translateX(-50%);
+width:180px;
+height:180px;
+background:#ff9800;
+border-radius:50%;
+box-shadow:0 0 80px #ff9800;
+animation:sunset 8s infinite alternate;
+}
+
+@keyframes sunset{
+0%{transform:translateX(-50%) translateY(0);}
+100%{transform:translateX(-50%) translateY(20px);}
+}
+
+/* TREES */
+.tree{
+position:absolute;
+bottom:0;
+width:120px;
+height:250px;
+}
+
+.tree .trunk{
+position:absolute;
+bottom:0;
+left:45px;
+width:30px;
+height:100px;
+background:#5d4037;
+border-radius:10px;
+}
+
+.tree .leaf{
+position:absolute;
+bottom:70px;
+left:0;
+width:120px;
+height:120px;
+background:#4caf50;
+border-radius:50%;
+box-shadow:0 0 20px #66bb6a;
+}
+
+.tree1{left:20px;}
+.tree2{right:20px;}
+
+/* BUTTERFLIES */
+.butterfly{
+position:absolute;
+font-size:35px;
+animation:fly 12s linear infinite;
+}
+
+.b1{top:20%; left:-10%;}
+.b2{top:40%; left:-20%; animation-delay:3s;}
+.b3{top:60%; left:-15%; animation-delay:6s;}
+
+@keyframes fly{
+0%{
+transform:translateX(0) translateY(0);
+}
+50%{
+transform:translateX(60vw) translateY(-40px);
+}
+100%{
+transform:translateX(120vw) translateY(30px);
+}
+}
+
+/* PLAYING BOYS */
+.boys{
+position:absolute;
+bottom:10px;
+left:50%;
+transform:translateX(-50%);
+font-size:60px;
+animation:jump 2s infinite;
+}
+
+@keyframes jump{
+0%,100%{transform:translateX(-50%) translateY(0);}
+50%{transform:translateX(-50%) translateY(-15px);}
+}
+
+/* MAIN CONTAINER */
+
+.container{
+width:420px;
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+border-radius:30px;
+padding:25px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+z-index:10;
+border:4px solid rgba(255,255,255,0.4);
+animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-8px);
+}
+}
+
+.title{
+text-align:center;
+font-size:36px;
+color:white;
+font-family:'Comic Neue', cursive;
+text-shadow:3px 3px 10px #ff4081;
+margin-bottom:20px;
+}
+
+/* INPUTS */
+
+.input-box{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+input{
+padding:14px;
+border:none;
+border-radius:15px;
+font-size:16px;
+outline:none;
+font-family:'Fredoka', sans-serif;
+}
+
+button{
+padding:14px;
+border:none;
+border-radius:15px;
+background:linear-gradient(45deg,#ff4081,#ff9800);
+color:white;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+transition:0.3s;
+font-family:'Fredoka', sans-serif;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* TASKS */
+
+.task-list{
+margin-top:20px;
+max-height:350px;
+overflow-y:auto;
+}
+
+.task{
+background:rgba(255,255,255,0.8);
+padding:15px;
+border-radius:20px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+animation:pop 0.5s;
+position:relative;
+overflow:hidden;
+}
+
+@keyframes pop{
+0%{
+transform:scale(0);
+}
+100%{
+transform:scale(1);
+}
+}
+
+.task h3{
+font-size:18px;
+color:#333;
+}
+
+.timer{
+font-size:15px;
+margin-top:5px;
+color:#444;
+}
+
+.close-alert{
+animation:shake 0.5s infinite;
+background:#ff5252 !important;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+
+.done{
+text-decoration:line-through;
+opacity:0.6;
+}
+
+.anime{
+font-size:35px;
+margin-right:10px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* SCROLLBAR */
+
+.task-list::-webkit-scrollbar{
+width:8px;
+}
+
+.task-list::-webkit-scrollbar-thumb{
+background:#ff9800;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sun"></div>
+
+<div class="tree tree1">
+<div class="leaf"></div>
+<div class="trunk"></div>
+</div>
+
+<div class="tree tree2">
+<div class="leaf"></div>
+<div class="trunk"></div>
+</div>
+
+<div class="butterfly b1">🦋</div>
+<div class="butterfly b2">🦋</div>
+<div class="butterfly b3">🦋</div>
+
+<div class="boys">👦⚽👦</div>
+
+<div class="container">
+
+<h1 class="title">🌈 Anime Kids To-Do 🌈</h1>
+
+<div class="input-box">
+
+<input type="text" id="taskInput" placeholder="✨ Enter your task">
+
+<input type="number" id="minutesInput" placeholder="⏰ Time Limit (minutes)">
+
+<button onclick="addTask()">➕ Add Magical Task</button>
+
+</div>
+
+<div class="task-list" id="taskList"></div>
+
+</div>
+
+<script>
+
+function addTask(){
+
+let taskText=document.getElementById("taskInput").value;
+let minutes=document.getElementById("minutesInput").value;
+
+if(taskText==="" || minutes===""){
+alert("Please enter task and time!");
+return;
+}
+
+let taskList=document.getElementById("taskList");
+
+let taskDiv=document.createElement("div");
+taskDiv.className="task";
+
+let animeChars=["🌸","🐼","🧸","🌟","🎀","🐥"];
+let randomAnime=animeChars[Math.floor(Math.random()*animeChars.length)];
+
+let endTime=Date.now() + minutes*60000;
+
+taskDiv.innerHTML=`
+
+<div style="display:flex;align-items:center;">
+<div class="anime">${randomAnime}</div>
+
+<div>
+<h3>${taskText}</h3>
+<div class="timer">⏳ ${minutes}:00</div>
+</div>
+
+</div>
+
+<div>
+
+<button onclick="completeTask(this)">✔</button>
+
+</div>
+
+`;
+
+taskList.appendChild(taskDiv);
+
+let timerDisplay=taskDiv.querySelector(".timer");
+
+let interval=setInterval(()=>{
+
+let remaining=endTime-Date.now();
+
+if(remaining<=0){
+
+clearInterval(interval);
+
+timerDisplay.innerHTML="🚨 Time Up!";
+taskDiv.classList.add("close-alert");
+
+let audio=new Audio("https://www.soundjay.com/buttons/sounds/beep-07.mp3");
+audio.play();
+
+return;
+}
+
+let mins=Math.floor(remaining/60000);
+let secs=Math.floor((remaining%60000)/1000);
+
+timerDisplay.innerHTML=`⏳ ${mins}:${secs<10?'0':''}${secs}`;
+
+if(remaining<10000){
+taskDiv.classList.add("close-alert");
+}
+
+},1000);
+
+document.getElementById("taskInput").value="";
+document.getElementById("minutesInput").value="";
+
+}
+
+function completeTask(btn){
+
+let task=btn.parentElement.parentElement;
+task.classList.toggle("done");
+
+}
+
+</script>
+
+</body>
+</html>
